@@ -40,6 +40,7 @@ export function localizeGuide(guide, locale) {
           label: copy.products?.[index] || product.label,
         }))
       : guide.products,
+    editorial: copy.editorial || guide.editorial,
     blocks: Array.isArray(guide.blocks)
       ? guide.blocks.map((block, index) => mergeBlock(block, copy.blocks?.[index]))
       : guide.blocks,

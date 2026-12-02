@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import JournalArticleCard from '../components/JournalArticleCard';
-import ScrollReveal from '../components/ScrollReveal';
+import PageBanner from '../components/PageBanner';
+import journalBannerUrl from '../../HERO/Lifestyle Cleaner 1.PNG';
 import {
   WP_ARTICLES_ENABLED,
   fetchWpCategories,
@@ -149,14 +150,11 @@ export default function Articles() {
 
   return (
     <main className="articles-page">
-      <header className="articles-page__hero">
-        <div className="container">
-          <ScrollReveal className="articles-page__hero-inner">
-            <h1 className="articles-page__title">Journal</h1>
-            <p className="articles-page__subtitle">{journal.subtitle}</p>
-          </ScrollReveal>
-        </div>
-      </header>
+      <PageBanner
+        title={locale === 'en' ? 'Journal' : 'บทความ'}
+        subtitle={journal.subtitle}
+        image={journalBannerUrl}
+      />
 
       <section className="articles-page__content" aria-label={journal.listLabel}>
         <div className="container">

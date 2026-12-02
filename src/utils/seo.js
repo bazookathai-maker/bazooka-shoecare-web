@@ -159,11 +159,13 @@ export function productSeo(product) {
 
 /** title/description/path/image for a care guide or WordPress post. */
 export function articleSeo(article) {
+  const image = toAbsoluteAssetUrl(article.seoImage || article.cover);
   return {
     title: article.title.replace(/\s+/g, ' ').trim(),
     description: article.description || shortenText(article.summary),
     path: articlePath(article.slug),
-    image: toAbsoluteAssetUrl(article.cover),
+    image,
+    ...(article.seoImage ? { twitterImage: image } : {}),
     type: 'article',
   };
 }

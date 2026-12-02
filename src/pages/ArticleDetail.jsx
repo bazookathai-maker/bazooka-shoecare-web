@@ -3,6 +3,7 @@ import { Navigate, useParams } from 'react-router-dom';
 import ArticleCard from '../components/ArticleCard';
 import { ArticleTopicRelated } from '../components/HubRelatedContent';
 import ScrollReveal from '../components/ScrollReveal';
+import EditorialArticle from '../components/EditorialArticle';
 import LongformArticle from '../components/LongformArticle';
 import LocaleLink from '../components/LocaleLink';
 import { WP_ARTICLES_ENABLED, fetchWpPostBySlug } from '../api/wordpress';
@@ -145,6 +146,10 @@ export default function ArticleDetail() {
   const localizedFallback = localizeGuide(fallbackGuide, locale);
   const seoSource = post || localizedFallback;
   const verifiedDates = !post && fallbackGuide ? getVerifiedArticleDates(fallbackGuide) : null;
+  const pageSeo = seoSource ? articleSeo(seoSource) : null;
+  const shareImage = seoSource?.seoImage && pageSeo
+    ? { image: pageSeo.image, twitterImage: pageSeo.twitterImage }
+    : null;
   useSeo(
     locale === 'en'
       ? {
@@ -153,10 +158,11 @@ export default function ArticleDetail() {
           path: `/en/articles/${slug}`,
           noindex: !INDEX_ENGLISH,
           jsonLd: !post && localizedFallback ? buildArticleJsonLd(localizedFallback, 'en') : null,
+          ...shareImage,
         }
       : seoSource
         ? {
-            ...articleSeo(seoSource),
+            ...pageSeo,
             jsonLd: !post && fallbackGuide ? buildArticleJsonLd(fallbackGuide) : null,
           }
         : { title: 'บทความ', path: articlePath(slug), noindex: !loading },
@@ -170,19 +176,23 @@ export default function ArticleDetail() {
   const isWordpress = Boolean(post);
   const guide = !isWordpress ? localizedFallback : null;
 
+  const editorial = Boolean(guide?.editorial);
+
   return (
     <main className="articles-page article-detail-page">
-      <header className="articles-page__hero">
-        <div className="container container--editorial">
-          <ScrollReveal>
-            <p className="article-detail-page__back-wrap">
-              <LocaleLink to="/articles" className="article-detail-page__back">
-                {t.journal.back}
-              </LocaleLink>
-            </p>
-          </ScrollReveal>
-        </div>
-      </header>
+      {editorial ? null : (
+        <header className="articles-page__hero">
+          <div className="container container--editorial">
+            <ScrollReveal>
+              <p className="article-detail-page__back-wrap">
+                <LocaleLink to="/articles" className="article-detail-page__back">
+                  {t.journal.back}
+                </LocaleLink>
+              </p>
+            </ScrollReveal>
+          </div>
+        </header>
+      )}
 
       <section
         className="articles-page__content article-detail-page__content"
@@ -192,6 +202,8 @@ export default function ArticleDetail() {
           className={
             isWordpress
               ? 'article-detail-page__layout article-detail-page__layout--wp'
+              : editorial
+                ? 'article-detail-page__layout article-detail-page__layout--editorial'
               : fallbackGuide?.longform
                 ? 'article-detail-page__layout article-detail-page__layout--longform'
                 : 'article-detail-page__layout'
@@ -209,7 +221,9 @@ export default function ArticleDetail() {
             </ScrollReveal>
           ) : null}
 
-          {!loading && guide?.longform && guide.blocks ? (
+          {!loading && editorial ? <EditorialArticle article={guide} /> : null}
+
+          {!loading && !editorial && guide?.longform && guide.blocks?.length ? (
             <LongformArticle
               title={guide.title}
               blocks={guide.blocks}
@@ -223,15 +237,15 @@ export default function ArticleDetail() {
             />
           ) : null}
 
-          {!loading && guide ? <ArticleStoreProducts articleId={guide.id} /> : null}
+          {!loading && guide && !editorial ? <ArticleStoreProducts articleId={guide.id} /> : null}
 
-          {!loading && guide && !guide.longform ? (
+          {!loading && guide && !editorial && !guide.longform ? (
             <ScrollReveal>
               <ArticleCard guide={guide} isActive variant="standalone" />
             </ScrollReveal>
           ) : null}
 
-          {!loading && guide ? (
+          {!loading && guide && !editorial ? (
             <ArticleTopicRelated slug={guide.slug} />
           ) : null}
         </div>

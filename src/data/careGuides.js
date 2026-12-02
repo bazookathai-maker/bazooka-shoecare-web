@@ -1,4 +1,3 @@
-import { renderArticleHtml } from './articleHtml';
 import {
   PROTECT_REFRESH_COVER,
   PROTECT_REFRESH_DESCRIPTION,
@@ -19,9 +18,12 @@ import {
 } from './shoeDeodorizeArticle';
 import {
   ON_CLOUD_COVER,
+  ON_CLOUD_COVER_ALT,
+  ON_CLOUD_COVER_POSITION,
   ON_CLOUD_DESCRIPTION,
   ON_CLOUD_TITLE,
   onCloudBlocks,
+  onCloudEditorial,
 } from './onCloudArticle';
 import {
   STUDS_COVER,
@@ -61,7 +63,7 @@ import {
   crocsWashBlocks,
 } from './crocsWashArticle';
 
-export { renderArticleHtml };
+export { renderArticleHtml, renderEditorialHtml } from './articleHtml';
 
 export const ARTICLE_CATEGORIES = [
   { id: 'all', label: 'ทั้งหมด' },
@@ -220,11 +222,14 @@ export const careGuides = [
     category: TOPIC_LABELS['running-shoes'],
     publishedAt: '2025-08-18',
     cover: ON_CLOUD_COVER,
-    coverAlt: 'ขวดโฟม BAZOOKA Cleaner สีขาวพร้อมหัวปั๊ม ตั้งบนแท่นกลม',
+    coverPosition: ON_CLOUD_COVER_POSITION,
+    seoImage: '/images/articles/how-to-clean-on-cloud-shoes.jpg',
+    coverAlt: ON_CLOUD_COVER_ALT,
     title: ON_CLOUD_TITLE,
     description: ON_CLOUD_DESCRIPTION,
     summary: ON_CLOUD_DESCRIPTION,
     longform: true,
+    editorial: onCloudEditorial,
     blocks: onCloudBlocks,
     articleClass: 'longform-article',
     video: null,

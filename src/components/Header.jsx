@@ -125,6 +125,7 @@ export default function Header() {
   const accountMenuRef = useRef(null);
   const accountButtonRef = useRef(null);
   const isHome = barePath === '/';
+  const journalListing = barePath === '/articles' || barePath === '/articles/on-cloud-clean';
   const accountLabel = !authReady
     ? t.header.accountPending
     : isLoggedIn
@@ -217,6 +218,7 @@ export default function Header() {
         className={[
           'header',
           useHeroOverlay ? 'header--overlay' : 'header--solid',
+          journalListing ? 'header--journal' : '',
           menuOpen ? 'header--open' : '',
         ]
           .filter(Boolean)

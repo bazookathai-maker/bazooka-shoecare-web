@@ -165,81 +165,172 @@ export const journalEnB = {
     ],
   },
   'on-cloud-clean': {
-    title: 'How to clean ON CLOUD shoes',
+    title: 'How to clean ON CLOUD shoes in 6 steps',
     description:
-      'Brush dust off while the shoes are dry, then hand-wash with warm water and a mild cleaner as On recommends. Rinse it all off and dry at room temperature. Do not machine-wash or tumble-dry the pair.',
+      'Bring your favorite ON CLOUD shoes back clean and ready to wear with 6 simple steps, including how to protect them from water and dirt.',
     category: 'Running shoes',
-    coverAlt: 'A white BAZOOKA Cleaner foam bottle with a pump, standing on a round platform',
+    coverAlt: 'On Cloud running shoes with BAZOOKA cleaning brushes and shoe cleaning foam',
     products: [],
-    blocks: [
-      t('On’s general advice for cleaning ON CLOUD shoes is to brush dust off while the shoes are dry, remove the laces and insoles, hand-wash the upper with warm water and a mild cleaner, rinse all of the cleaner off, and dry at room temperature away from heat. Do not put the pair in a washing machine or a dryer. LightSpray shoes and models with special materials need that model’s own instructions first.'),
-      t('Brush dust off while the shoes are dry'),
-      parts(
-        'In On’s running-shoe care article, knock the soles together while the shoes are dry so loose dust and mud fall off, then use a soft brush or a toothbrush on spots that are still stuck. Store them somewhere dry, loosening the laces and removing the insoles if you can. On says this method does not need soaking, and it is less effective than hand washing. The details are in ',
-        'On’s guide to washing running shoes',
-      ),
-      t('Remove the laces and insoles'),
-      t('Before hand washing, remove the laces and insoles, and clean those two parts separately from the shoe. On says that if a piece is machine-washable, it can go in the machine. If it is not, warm soapy water and rinse it fully. That point is for laces and insoles. The pair itself still does not go in the washing machine.'),
-      t('Clean by hand with a mild cleaner'),
-      t('Mix warm water with a mild cleaner, or a soap that is suitable for clothes, in a bucket or basin. Wipe the upper with a cloth or sponge. For set-in marks, use a soft brush. Avoid anything that abrades the fabric. If the sole is very dirty, On recommends mixing baking soda and water into a paste and scrubbing the sole lightly. The cleaner On names is a mild cleaner or a soap suitable for clothes.'),
-      t('Rinse the cleaner off'),
-      t('When you have finished wiping, rinse with clean water until no soap or cleaner remains on the shoes.'),
-      t('Dry at room temperature'),
-      t('Stuff paper into the shoes to help absorb moisture and hold the shape, then dry them at room temperature. Avoid direct heat, such as a radiator, because On says high heat can warp or distort the materials. When they are fully dry, put the laces and insoles back in.'),
-      t('Washing machines, dryers, and models with special materials'),
-      parts(
-        'On does not recommend putting dirty running shoes in a washing machine or a dryer, because continued heat together with cleaner can damage seams, bonded points, and the shoe’s structure. The short answer on On’s FAQ also says to hand-wash with warm water after removing the insoles and laces, and to wash as seldom as possible. Read it at ',
-        'On’s shoe-care FAQ',
-      ),
-      parts(
-        'LightSpray shoes have separate instructions: brush off dry dust for everyday care. If they need more cleaning, gently wash the upper with warm water, and do not machine-wash them. That page also says LightSpray is not waterproof and is not water-resistant at this time. Read it at ',
-        'LightSpray shoe guidance',
-      ),
-      t('Models with a waterproof membrane, mesh, or another special material do not have a separate wash method on the pages that were checked. Check that model’s guide before you start.'),
-      t('Related BAZOOKA products'),
-      t('The information in this section comes from BAZOOKA product pages. On does not name these products, and this does not mean the products are suitable for every On model.'),
-      fig('A bottle of BAZOOKA shoe-cleaning foam', `${PRODUCT_PHOTO} Shoe-cleaning foam.`),
-      parts(
-        'Shoe-cleaning foam',
-        ' is a dry cleaner with a coconut-oil and jojoba formula. The product page says it can be used without soaking the pair, and also with water. The listed materials are fabric, canvas, synthetic leather, and leather that can take water. It is not recommended for velvet that cannot take water. For white fabric, wipe the foam away with a damp white cloth, then wipe with a dry cloth and let the shoes dry. The same page does not mention mesh, a waterproof membrane, or On soles.',
-      ),
-      fig(
-        'A BAZOOKA shoe-cleaning foam set with a soft brush and a cloth',
-        `${PRODUCT_PHOTO} Foam set, microfiber cloth, and soft brush.`,
-      ),
-      parts(
-        'The shoe-cleaning foam set',
-        ' has 1 foam, 1 microfiber cloth, and 1 soft brush, as the product page says. A single bottle does not include the cloth and brush from this listing.',
-      ),
-      fig('BAZOOKA shoe deodorizing spray', `${PRODUCT_PHOTO} Shoe deodorizing spray.`),
-      parts(
-        'Shoe deodorizing spray',
-        ' is a bamboo extract. The product page says to spray the surface where you want to treat odor, and to use it regularly. This spray does not dry shoes that are still wet, so it is a different step from On’s drying method.',
-      ),
-      parts(
-        'How to use the foam on running shoes in general is in a separate article. That is additional BAZOOKA content, not model-specific advice from On. Read it at ',
-        'how to clean running shoes',
-      ),
-      t('FAQ'),
-      t('How do you clean ON CLOUD shoes?'),
-      t('Brush dust off while the shoes are dry, remove the laces and insoles, hand-wash with warm water and a mild cleaner, rinse all of the cleaner off, and dry at room temperature away from heat.'),
-      t('Can On shoes use cleaning foam?'),
-      parts(
-        'The BAZOOKA foam page lists fabric, canvas, synthetic leather, and leather that can take water. On does not name this foam, and it does not say it is suitable for every On model. Models with special materials need that model’s guide. Foam details are on the ',
-        'shoe-cleaning foam',
-        ' page.',
-      ),
-      t('Can On shoes be machine-washed?'),
-      t('The pair should not go in a washing machine or a dryer, following On’s advice. Laces or insoles can be machine-washed only when that piece says it can.'),
-      t('What if On shoes get wet?'),
-      t('Stuff paper into the shoes and dry them at room temperature. Avoid radiators, dryers, and direct heat. Deodorizing spray does not dry the shoes.'),
-      t('What if On shoes smell stale?'),
-      parts(
-        'When the shoes are not wet, spray BAZOOKA deodorizing spray on the surface as its product page says. This information comes from BAZOOKA. On uses baking soda on very dirty soles in a different step. The spray’s odor method is on the ',
-        'shoe deodorizing spray',
-        ' page.',
-      ),
-    ],
+    blocks: [],
+    editorial: {
+      dek: 'A care and cleaning guide for your favorite On Cloud shoes',
+      lede: 'Bring your favorite ON CLOUD shoes back clean and ready to wear with 6 simple steps, including how to protect them from water and dirt.',
+      tocLabel: 'Table of Contents',
+      hideTocLabel: true,
+      tocItems: [
+        { id: 'tools', label: 'What to prepare' },
+        { id: 'cleaning', label: 'How to clean the shoes' },
+        { id: 'video-reviews', label: 'Video Reviews' },
+      ],
+      productNote: 'Products named by the steps in this article. On does not name these products.',
+        hero: {
+          src: '/images/articles/how-to-clean-on-cloud-shoes.jpg',
+          alt: 'Dirty On Cloud shoes with BAZOOKA cleaning foam, water-repellent spray, a yellow brush, a white brush, and a cloth',
+          width: 1024,
+          height: 683,
+          fit: 'cover',
+          position: 'center 58%',
+        },
+      sections: [
+        {
+          id: 'tools',
+          title: 'What to prepare',
+          align: 'start',
+          items: [
+            'BAZOOKA cleaning foam',
+            'Soft brush',
+            'Stiff brush',
+            'Microfiber cloth',
+            'BAZOOKA water-repellent spray',
+          ],
+          media: {
+            src: '/images/articles/on-cloud-tools.webp',
+            alt: 'BAZOOKA shoe-care tools for On Cloud shoes: cleaning foam, a soft brush, a stiff brush, a microfiber cloth, and water-repellent spray',
+          },
+        },
+        {
+          id: 'cleaning',
+          title: 'How to clean the shoes',
+          steps: [
+            {
+              title: 'Step 1. Brush off dust and soil',
+              align: 'end',
+              paragraphs: [
+                'Use a soft brush to brush dust and soil off the shoes while they are dry. On the edges and the rubber sole, use a stiff brush and scrub.',
+              ],
+              media: {
+                src: '/images/articles/on-cloud-step-1-dry-brushing.webp',
+                alt: 'Brushing dust and dirt off dry On Cloud shoes before cleaning.',
+              },
+            },
+            {
+              title: 'Step 2. Remove and wash the laces',
+              paragraphs: [
+                'Take the laces off. Press BAZOOKA cleaning foam onto the laces and wash them by hand, or soak them in water. Then rinse them clean and air-dry them.',
+              ],
+              pair: [
+                {
+                  src: '/images/articles/on-cloud-step-2-remove-laces-insoles.webp',
+                  alt: 'On Cloud shoe with loosened laces in preparation for cleaning.',
+                },
+                {
+                  src: '/images/articles/on-cloud-step-2-wash-laces.webp',
+                  alt: 'Washing On Cloud laces with BAZOOKA cleaning foam.',
+                },
+              ],
+            },
+            {
+              title: 'Step 3. Scrub the shoes clean',
+              paragraphs: [
+                'Press BAZOOKA cleaning foam onto a soft brush and scrub gently across the shoes. On the edges and the rubber sole, use a stiff brush and scrub.',
+              ],
+              pair: [
+                {
+                  src: '/images/articles/on-cloud-step-3-apply-cleaning-foam.webp',
+                  alt: 'Applying BAZOOKA cleaning foam to a soft-bristled brush before cleaning On Cloud shoes.',
+                },
+                {
+                  src: '/images/articles/on-cloud-step-3-cleaning-upper.webp',
+                  alt: 'Cleaning the fabric upper of On Cloud shoes using BAZOOKA cleaning foam and a soft-bristled brush.',
+                  position: 'center 68%',
+                },
+              ],
+            },
+            {
+              title: 'Step 4. Wipe away the foam and the dirt',
+              align: 'start',
+              paragraphs: [
+                'Use a cloth to wipe the foam and the dirt off the whole shoe.',
+              ],
+              media: {
+                src: '/images/articles/on-cloud-step-3-wipe-clean.webp',
+                alt: 'Wiping away cleaning foam and dirt from the fabric upper of On Cloud shoes with a white microfiber cloth.',
+              },
+            },
+            {
+              title: 'Step 5. Air-dry until fully dry',
+              align: 'end',
+              paragraphs: [
+                'Leave the shoes in a shady, airy place until they are fully dry.',
+              ],
+              media: {
+                src: '/images/articles/on-cloud-step-5-air-dry.webp',
+                alt: 'On Cloud shoes air-drying in the shade until fully dry.',
+              },
+            },
+            {
+              title: 'Step 6. Spray a water-repellent',
+              align: 'start',
+              paragraphs: [
+                'Once the shoes are fully dry, spray BAZOOKA Protector Spray to help protect them from water and dirt.',
+              ],
+              media: {
+                src: '/images/articles/on-cloud-step-6-protector.webp',
+                alt: 'Spraying BAZOOKA Protector Spray onto fully dry On Cloud shoes.',
+              },
+            },
+          ],
+        },
+      ],
+      reviews: {
+        id: 'video-reviews',
+        title: 'Video Reviews',
+        clips: [
+          { id: 'review-1', src: '/videos/articles/on-cloud-review-01.mp4', poster: '/images/articles/on-cloud-review-01-poster.webp', posterAlt: 'Influencer reviewing On Cloud shoe cleaning with BAZOOKA shoe care products.', title: 'On Cloud Shoe Cleaning Review with BAZOOKA', description: 'An influencer review demonstrating how BAZOOKA shoe care products are used to clean On Cloud shoes, including the results after cleaning.' },
+          { id: 'review-2', src: '/videos/articles/on-cloud-review-02.mp4', poster: '/images/articles/on-cloud-review-02-poster.webp', posterAlt: 'On Cloud shoe laid out with BAZOOKA cleaning foam and brushes, with a gloved hand preparing to clean it.', title: 'On Cloud Shoe Care Review with BAZOOKA', description: 'A video review of BAZOOKA shoe care products for On Cloud shoes.' },
+        ],
+      },
+      tips: {
+        id: 'tips',
+        title: 'Extra care tips',
+        items: [
+          {
+            title: 'Skip the washing machine and the dryer',
+            paragraphs: [[
+              'The spin and the heat can wear out the glue and the shoe\u2019s structure sooner. A hand wash when the shoes are actually dirty is enough. Read more in ',
+              { text: 'On\u2019s guide to washing running shoes', href: 'https://www.on.com/en-us/stories/how-to-wash-running-shoes' },
+              ' and ',
+              { text: 'On\u2019s shoe-care FAQ', href: 'https://www.on.com/en-us/faq/product-advice-sizing-stock' },
+              '.',
+            ]],
+          },
+          {
+            title: 'LightSpray',
+            paragraphs: [[
+              'Brush off dry dust, and if they are dirty wipe gently with warm water. Do not machine-wash them. This material is not waterproof yet. Read ',
+              { text: 'On\u2019s LightSpray shoe guidance', href: 'https://www.on.com/en-us/explore/lightspray' },
+              '.',
+            ]],
+          },
+          {
+            title: 'Waterproof models and special materials',
+            paragraphs: [
+              'If the model has a waterproof membrane or a special mesh, check that model\u2019s own instructions before cleaning.',
+            ],
+          },
+        ],
+      },
+    },
   },
   'studs-clean': {
     title: 'How to clean studs',

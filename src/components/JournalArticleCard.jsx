@@ -39,6 +39,7 @@ export default function JournalArticleCard({ guide }) {
             src={cover}
             alt={guide.coverAlt || ''}
             className="journal-article-card__image"
+            style={guide.coverPosition ? { objectPosition: guide.coverPosition } : undefined}
             loading="lazy"
             decoding="async"
           />

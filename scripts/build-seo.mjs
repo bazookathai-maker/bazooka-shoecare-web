@@ -29,6 +29,7 @@ let woo;
 let homeCatalog;
 let careGuides;
 let renderArticleHtml;
+let renderEditorialHtml;
 let faqItems;
 let homeFaqs;
 let googleReviews;
@@ -48,7 +49,7 @@ try {
     seo,
     woo,
     homeCatalog,
-    { careGuides, renderArticleHtml },
+    { careGuides, renderArticleHtml, renderEditorialHtml },
     { faqItems },
     { homeFaqs },
     { googleReviews },
@@ -169,7 +170,7 @@ const MANAGED_HEAD = [
   /<title>[\s\S]*?<\/title>\s*/,
   /<meta\s+name="description"[\s\S]*?\/>\s*/,
   /<meta\s+property="og:(type|title|description|image|url)"[\s\S]*?\/>\s*/g,
-  /<meta\s+name="twitter:(title|description)"[\s\S]*?\/>\s*/g,
+  /<meta\s+name="twitter:(title|description|image)"[\s\S]*?\/>\s*/g,
 ];
 
 const jsonLdScript = (data) =>
@@ -198,6 +199,7 @@ function renderPage({ seo: page, body, jsonLd, locale = 'th', noindex = false })
     image ? `<meta property="og:image" content="${esc(image)}" />` : '',
     `<meta name="twitter:title" content="${esc(title)}" />`,
     `<meta name="twitter:description" content="${esc(description)}" />`,
+    page.twitterImage ? `<meta name="twitter:image" content="${esc(page.twitterImage)}" />` : '',
     jsonLd ? jsonLdScript(jsonLd) : '',
     PRERENDER_STYLE,
   ]
@@ -310,7 +312,7 @@ rendered.push(
   writePage('/articles', {
     seo: seo.PAGE_SEO.articles,
     body: [
-      '<h1>Journal</h1>',
+      '<h1>บทความ</h1>',
       '<p>คู่มือดูแลรองเท้าสั้นๆ จากทีม BAZOOKA</p>',
       list(
         careGuides.map((guide) => {
@@ -325,14 +327,58 @@ rendered.push(
   }),
 );
 
+function editorialBody(view, locale, homeLabel, journalLabel) {
+  if (!view?.editorial) return '';
+  const english = locale === 'en';
+  const labelFor = (item) => (
+    english ? guideCopy.displayHubLabel(item, 'en', { ...enMessages, ...enPages }) : item.label
+  );
+  const productLinks = getArticleStoreProducts(view.id).map((item, index) => ({
+    href: english ? seo.localizedPublicPath(item.href, 'en') : item.href,
+    image: item.image || '',
+    label: labelFor(item),
+    note: view.editorial.productNotes?.[index] || '',
+  }));
+  const relatedLinks = getIntentRelatedArticles(view.slug).map((item) => {
+    const slug = String(item.href).split('/').filter(Boolean).pop();
+    const relatedGuide = careGuides.find((guide) => guide.slug === slug);
+    const localized = guideCopy.localizeGuide(relatedGuide, locale);
+    return {
+      href: english ? seo.localizedPublicPath(item.href, 'en') : item.href,
+      image: relatedGuide?.cover || '',
+      category: localized?.category || '',
+      label: labelFor(item),
+      readMore: english ? enJourney.journal.readMore : 'อ่านเพิ่มเติม',
+    };
+  });
+  return renderEditorialHtml({
+    title: view.title,
+    category: view.category,
+    cover: view.cover,
+    coverAlt: view.coverAlt,
+    editorial: view.editorial,
+    locale,
+    homeLabel,
+    journalLabel,
+    productsTitle: english ? enJourney.journal.relatedProducts : 'สินค้าที่เกี่ยวข้อง',
+    productNote: view.editorial.productNote || '',
+    productLinks,
+    relatedTitle: english ? enJourney.journal.relatedArticles : 'บทความที่เกี่ยวข้อง',
+    relatedLinks,
+  });
+}
+
 for (const guide of careGuides) {
-  const longform = guide.longform === true && Array.isArray(guide.blocks);
+  const longform = guide.longform === true && Array.isArray(guide.blocks) && guide.blocks.length > 0;
   const verifiedDates = seo.getVerifiedArticleDates(guide);
+  const editorial = editorialBody(guide, 'th', 'หน้าแรก', 'บทความ');
   rendered.push(
     writePage(seo.articlePath(guide.slug), {
       seo: seo.articleSeo(guide),
       jsonLd: seo.buildArticleJsonLd(guide),
-      body: longform
+      body: editorial
+        ? editorial
+        : longform
         ? `<p>${link('/articles', '← กลับไปดูบทความทั้งหมด')}</p>${renderArticleHtml({
             title: guide.title,
             blocks: guide.blocks,
@@ -536,19 +582,23 @@ writeEnglish('/articles', {
 
 for (const guide of careGuides) {
   const view = guideCopy.localizeGuide(guide, 'en');
-  const longform = view.longform === true && Array.isArray(view.blocks);
+  const longform = view.longform === true && Array.isArray(view.blocks) && view.blocks.length > 0;
   const verifiedDates = seo.getVerifiedArticleDates(guide);
+  const editorial = editorialBody(view, 'en', 'Home', 'Journal');
   const related = getIntentRelatedArticles(guide.slug);
   const storeProducts = getArticleStoreProducts(guide.id);
   writeEnglish(seo.articlePath(guide.slug), {
     seo: {
       title: view.title.replace(/\s+/g, ' ').trim(),
       description: view.description || seo.shortenText(view.summary),
-      image: seo.toAbsoluteAssetUrl(view.cover),
+      image: seo.toAbsoluteAssetUrl(view.seoImage || view.cover),
+      ...(view.seoImage ? { twitterImage: seo.toAbsoluteAssetUrl(view.seoImage) } : {}),
       type: 'article',
     },
     jsonLd: seo.buildArticleJsonLd(view, 'en'),
-    body: longform
+    body: editorial
+      ? editorial
+      : longform
       ? `<p>${enLink('/articles', enJourney.journal.back)}</p>${renderArticleHtml({
           title: view.title,
           blocks: view.blocks,

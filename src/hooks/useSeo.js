@@ -41,7 +41,7 @@ function setCanonical(href) {
 }
 
 function setAlternates(links) {
-  document.head.querySelectorAll('link[data-seo-hreflang]').forEach((el) => el.remove());
+  document.head.querySelectorAll('link[rel="alternate"][hreflang]').forEach((el) => el.remove());
   links.forEach((link) => {
     const el = document.createElement('link');
     el.setAttribute('rel', 'alternate');
@@ -80,6 +80,7 @@ export default function useSeo({
   path,
   noindex = false,
   image,
+  twitterImage,
   type = 'website',
   jsonLd = null,
   preserveJsonLd = false,
@@ -115,8 +116,9 @@ export default function useSeo({
     setMeta('property', 'og:image', image || DEFAULT_OG_IMAGE);
     setMeta('name', 'twitter:title', resolvedTitle);
     setMeta('name', 'twitter:description', resolvedDescription);
+    setMeta('name', 'twitter:image', twitterImage || '');
     if (!preserveJsonLd) setJsonLd(jsonLdText);
-  }, [resolvedTitle, resolvedDescription, noindex, canonical, type, image, jsonLdText, preserveJsonLd, locale, alternatesKey]);
+  }, [resolvedTitle, resolvedDescription, noindex, canonical, type, image, twitterImage, jsonLdText, preserveJsonLd, locale, alternatesKey]);
 
   useEffect(
     () => () => {

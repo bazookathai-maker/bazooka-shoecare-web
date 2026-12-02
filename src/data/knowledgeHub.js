@@ -60,7 +60,7 @@ const articleRelations = {
   'on-cloud-clean': {
     faqs: [],
     articles: ['running-shoe-clean', 'shoe-deodorize'],
-    products: ['134'],
+    products: ['126', '68', '128'],
   },
   'studs-clean': {
     faqs: [],

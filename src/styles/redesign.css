@@ -1,0 +1,85 @@
+/*
+  Shared layout tokens for the journal listing.
+  Later pages can import this file and reuse .page-banner without restyling the rest of the site.
+*/
+
+:root {
+  --bz-navy: var(--navy);
+  --bz-blue-gray: var(--blue-gray);
+  --bz-white: var(--white-pure);
+  --bz-light: var(--gray-soft);
+  --bz-line: rgba(28, 45, 69, 0.12);
+  --bz-container: 1320px;
+  --bz-banner-height: 200px;
+  --bz-banner-title: 34px;
+  --bz-card-gap: 20px;
+  --bz-card-row-gap: 28px;
+}
+
+.page-banner {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: var(--bz-banner-height);
+  padding: 28px 24px;
+  overflow: hidden;
+  color: var(--bz-white);
+  text-align: center;
+  background: #243246;
+}
+
+.page-banner__media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 68% 36%;
+}
+
+.page-banner__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(28, 45, 69, 0.28) 0%, rgba(28, 45, 69, 0.58) 100%);
+}
+
+.page-banner__copy {
+  position: relative;
+  z-index: 1;
+  max-width: 40rem;
+}
+
+.page-banner__title {
+  margin: 0;
+  font-family: var(--font-family);
+  font-size: var(--bz-banner-title);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--bz-white);
+}
+
+.page-banner__subtitle {
+  margin: 6px auto 0;
+  max-width: 36rem;
+  font-family: var(--font-family);
+  font-size: 15px;
+  font-weight: var(--font-weight-regular);
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+@media (max-width: 767px) {
+  .page-banner {
+    height: 168px;
+    padding: 20px 16px;
+  }
+
+  .page-banner__title {
+    font-size: 32px;
+  }
+
+  .page-banner__subtitle {
+    font-size: 14px;
+  }
+}
