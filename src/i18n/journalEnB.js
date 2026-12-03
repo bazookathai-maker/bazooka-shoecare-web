@@ -169,7 +169,7 @@ export const journalEnB = {
     description:
       'Bring your favorite ON CLOUD shoes back clean and ready to wear with 6 simple steps, including how to protect them from water and dirt.',
     category: 'Running shoes',
-    coverAlt: 'On Cloud running shoes with BAZOOKA cleaning brushes and shoe cleaning foam',
+    coverAlt: 'ON CLOUD shoe with BAZOOKA cleaning foam and shoe cleaning accessories.',
     products: [],
     blocks: [],
     editorial: {

@@ -6,10 +6,10 @@ export const ON_CLOUD_DESCRIPTION =
 
 export const ON_CLOUD_COVER = '/images/articles/on-cloud-thumbnail.webp';
 
-export const ON_CLOUD_COVER_POSITION = 'center 26%';
+export const ON_CLOUD_COVER_POSITION = 'center';
 
 export const ON_CLOUD_COVER_ALT =
-  'รองเท้าวิ่ง On Cloud พร้อมแปรงและโฟมทำความสะอาดรองเท้า BAZOOKA';
+  'รองเท้า ON CLOUD พร้อมโฟมทำความสะอาด BAZOOKA และอุปกรณ์ทำความสะอาดรองเท้า';
 
 const ON_WASH_GUIDE = 'https://www.on.com/en-us/stories/how-to-wash-running-shoes';
 const ON_CARE_FAQ = 'https://www.on.com/en-us/faq/product-advice-sizing-stock';
