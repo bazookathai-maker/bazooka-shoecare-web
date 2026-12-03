@@ -25,7 +25,6 @@ export const onCloudEditorial = {
   tocItems: [
     { id: 'tools', label: 'อุปกรณ์ที่ต้องเตรียม' },
     { id: 'cleaning', label: 'วิธีทำความสะอาดรองเท้า' },
-    { id: 'before-after', label: 'ผลลัพธ์ Before & After' },
     { id: 'video-reviews', label: 'วิดีโอรีวิว' },
   ],
   productNote: 'ผลิตภัณฑ์ที่ขั้นตอนในบทความนี้กล่าวถึง On ไม่ได้ระบุชื่อสินค้าเหล่านี้',
@@ -136,20 +135,6 @@ export const onCloudEditorial = {
           },
         },
       ],
-    },
-    {
-      id: 'before-after',
-      title: 'ผลลัพธ์ก่อนและหลังทำความสะอาด',
-      compare: {
-        src: '/images/articles/on-cloud-before-after.webp',
-        alt: 'เปรียบเทียบรองเท้า ON CLOUD ก่อนและหลังทำความสะอาดด้วย BAZOOKA โดยรองเท้าด้านบนมีคราบสกปรกและรองเท้าด้านล่างผ่านการทำความสะอาดแล้ว',
-        width: 522,
-        height: 641,
-        marks: [
-          { label: 'BEFORE', at: 43 },
-          { label: 'AFTER', at: 74 },
-        ],
-      },
     },
   ],
   reviews: {

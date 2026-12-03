@@ -180,7 +180,6 @@ export const journalEnB = {
       tocItems: [
         { id: 'tools', label: 'What to prepare' },
         { id: 'cleaning', label: 'How to clean the shoes' },
-        { id: 'before-after', label: 'Before and after' },
         { id: 'video-reviews', label: 'Video Reviews' },
       ],
       productNote: 'Products named by the steps in this article. On does not name these products.',
@@ -291,20 +290,6 @@ export const journalEnB = {
               },
             },
           ],
-        },
-        {
-          id: 'before-after',
-          title: 'Before and after cleaning',
-          compare: {
-            src: '/images/articles/on-cloud-before-after.webp',
-            alt: 'Before and after cleaning ON CLOUD shoes with BAZOOKA, showing the dirty shoe above and the cleaned shoe below.',
-            width: 522,
-            height: 641,
-            marks: [
-              { label: 'BEFORE', at: 43 },
-              { label: 'AFTER', at: 74 },
-            ],
-          },
         },
       ],
       reviews: {
