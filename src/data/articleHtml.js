@@ -204,7 +204,10 @@ export function renderEditorialHtml({
     if (section.compare) {
       const compare = section.compare;
       if (!compare.src) return `<section id="${esc(section.id)}">${heading}</section>`;
-      const figure = `<figure class="editorial-article__result"><img src="${esc(compare.src)}" alt="${esc(compare.alt || '')}" width="${Number(compare.width) || 522}" height="${Number(compare.height) || 641}" loading="lazy" decoding="async"></figure>`;
+      const marks = (compare.marks || []).map((mark) => (
+        `<p class="editorial-article__result-mark" style="top:${Number(mark.at)}%">${esc(mark.label)}</p>`
+      )).join('');
+      const figure = `<figure class="editorial-article__result"><div class="editorial-article__result-marks" aria-hidden="true">${marks}</div><img src="${esc(compare.src)}" alt="${esc(compare.alt || '')}" width="${Number(compare.width) || 522}" height="${Number(compare.height) || 641}" loading="lazy" decoding="async"></figure>`;
       return `<section id="${esc(section.id)}">${heading}${figure}</section>`;
     }
     if (section.steps) {

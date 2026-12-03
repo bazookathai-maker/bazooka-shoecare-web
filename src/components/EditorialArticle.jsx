@@ -175,8 +175,20 @@ function MediaPair({ items, showPlaceholder, placeholderLabel }) {
 
 function Compare({ compare }) {
   if (!compare?.src) return null;
+  const marks = Array.isArray(compare.marks) ? compare.marks : [];
   return (
     <figure className="editorial-article__result">
+      <div className="editorial-article__result-marks" aria-hidden="true">
+        {marks.map((mark) => (
+          <p
+            key={mark.label}
+            className="editorial-article__result-mark"
+            style={{ top: `${mark.at}%` }}
+          >
+            {mark.label}
+          </p>
+        ))}
+      </div>
       <img
         src={compare.src}
         alt={compare.alt || ''}
