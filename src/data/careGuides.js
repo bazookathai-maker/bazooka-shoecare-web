@@ -223,7 +223,7 @@ export const careGuides = [
     publishedAt: '2025-08-18',
     cover: ON_CLOUD_COVER,
     coverPosition: ON_CLOUD_COVER_POSITION,
-    seoImage: '/images/articles/how-to-clean-on-cloud-shoes.jpg',
+    seoImage: '/images/articles/on-cloud-hero.webp',
     coverAlt: ON_CLOUD_COVER_ALT,
     title: ON_CLOUD_TITLE,
     description: ON_CLOUD_DESCRIPTION,

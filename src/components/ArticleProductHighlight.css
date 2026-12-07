@@ -1,0 +1,126 @@
+.article-product-highlight {
+  margin-top: 72px;
+  color: var(--navy);
+}
+
+.article-product-highlight h2 {
+  margin: 0;
+  font-size: 26px;
+  font-weight: var(--font-weight-medium);
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+}
+
+.article-product-highlight__intro {
+  margin: 14px 0 0;
+  max-width: 40em;
+  font-size: 18px;
+  line-height: 1.8;
+  color: var(--blue-gray);
+}
+
+.article-product-highlight__list {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.article-product-highlight__item {
+  display: grid;
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+  gap: 28px 48px;
+  align-items: center;
+  padding: 36px 0;
+  border-top: 1px solid rgba(28, 45, 69, 0.12);
+}
+
+.article-product-highlight__media {
+  display: grid;
+  place-items: center;
+  min-height: 280px;
+  padding: 28px;
+  background: var(--gray-soft);
+}
+
+.article-product-highlight__media img {
+  width: 100%;
+  max-height: 320px;
+  object-fit: contain;
+}
+
+.article-product-highlight h3 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: var(--font-weight-medium);
+  line-height: 1.35;
+}
+
+.article-product-highlight h4 {
+  margin: 22px 0 0;
+  font-size: 13px;
+  font-weight: var(--font-weight-medium);
+  letter-spacing: 0.06em;
+  color: var(--blue-gray);
+}
+
+.article-product-highlight__body {
+  white-space: pre-wrap;
+}
+
+.article-product-highlight p,
+.article-product-highlight li {
+  margin: 8px 0 0;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.article-product-highlight ul {
+  margin: 0;
+  padding: 0 0 0 1.1em;
+}
+
+.article-product-highlight__cta {
+  display: inline-block;
+  margin-top: 22px;
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--navy);
+  text-decoration: none;
+  border-bottom: 1px solid var(--navy);
+}
+
+.article-product-highlight__cta:hover {
+  color: var(--blue-gray);
+  border-bottom-color: var(--blue-gray);
+}
+
+@media (max-width: 767px) {
+  .article-product-highlight {
+    margin-top: 48px;
+  }
+
+  .article-product-highlight h2 {
+    font-size: 22px;
+  }
+
+  .article-product-highlight__intro,
+  .article-product-highlight p,
+  .article-product-highlight li {
+    font-size: 17px;
+  }
+
+  .article-product-highlight__item {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    padding: 28px 0;
+  }
+
+  .article-product-highlight__media {
+    min-height: 220px;
+    padding: 20px;
+  }
+
+  .article-product-highlight h3 {
+    font-size: 20px;
+  }
+}

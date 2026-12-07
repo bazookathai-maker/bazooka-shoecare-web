@@ -184,12 +184,11 @@ export const journalEnB = {
       ],
       productNote: 'Products named by the steps in this article. On does not name these products.',
         hero: {
-          src: '/images/articles/how-to-clean-on-cloud-shoes.jpg',
-          alt: 'Dirty On Cloud shoes with BAZOOKA cleaning foam, water-repellent spray, a yellow brush, a white brush, and a cloth',
+          src: '/images/articles/on-cloud-hero.webp',
+          alt: 'ON CLOUD shoes with BAZOOKA cleaning foam, protector spray, brushes and microfiber cloth.',
           width: 1024,
           height: 683,
-          fit: 'cover',
-          position: 'center 58%',
+          fit: 'natural',
         },
       sections: [
         {
@@ -271,7 +270,7 @@ export const journalEnB = {
               title: 'Step 5. Air-dry until fully dry',
               align: 'end',
               paragraphs: [
-                'Leave the shoes in a shady, airy place until they are fully dry.',
+                'After cleaning, leave the shoes to air-dry in a shady place with good airflow until they are fully dry. Do not dry them in direct sun or use heat to speed the drying, because that can affect the color, the material, and the shape of the shoes.',
               ],
               media: {
                 src: '/images/articles/on-cloud-step-5-air-dry.webp',
@@ -288,6 +287,22 @@ export const journalEnB = {
                 src: '/images/articles/on-cloud-step-6-protector.webp',
                 alt: 'Spraying BAZOOKA Protector Spray onto fully dry On Cloud shoes.',
               },
+            },
+            {
+              title: 'Before and after cleaning',
+              layout: 'before-after',
+              pair: [
+                {
+                  label: 'Before',
+                  src: '/images/articles/on-cloud-before.webp',
+                  alt: 'Cream ON CLOUD shoes before cleaning, with mustard laces, on a gray surface.',
+                },
+                {
+                  label: 'After',
+                  src: '/images/articles/on-cloud-after.webp',
+                  alt: 'Cream ON CLOUD shoes after cleaning, with mustard laces, on a gray surface.',
+                },
+              ],
             },
           ],
         },
@@ -327,6 +342,33 @@ export const journalEnB = {
             paragraphs: [
               'If the model has a waterproof membrane or a special mesh, check that model\u2019s own instructions before cleaning.',
             ],
+          },
+        ],
+      },
+      productHighlight: {
+        id: 'products',
+        title: 'BAZOOKA products for ON CLOUD shoes',
+        intro: 'Products used by the steps in this article. On does not name these products.',
+        functionLabel: 'What it does',
+        pointsLabel: 'Highlights',
+        materialsLabel: 'Suitable materials',
+        volumeLabel: 'Volume',
+        benefitLabel: 'How it helps with ON CLOUD shoes',
+        cta: 'View product details',
+        items: [
+          {
+            href: '/products/126',
+            image: '/images/cleaner-2.jpg',
+            alt: 'BAZOOKA shoe cleaning foam',
+            name: 'BAZOOKA shoe cleaning foam',
+            body: 'Bazooka Cleaner is a dry cleaner with a natural formula\n\n🍃A natural formula (from coconut oil and jojoba oil extracts) helps preserve the shoe surface so it does not wear down from cleaning chemicals 👟\n\n- Can be used both dry and with water\n- Easy to use on shoes, bags, and hats\n\nSuitable materials\n- Any leather (that can get wet), synthetic leather\n- Fabric - canvas\n\nVolume 150 ml, enough to clean about 10-15 pairs of shoes',
+          },
+          {
+            href: '/products/128',
+            image: '/images/protector-spray.jpg',
+            alt: 'BAZOOKA water-repellent shoe spray',
+            name: 'BAZOOKA Protector Spray',
+            body: 'Bazooka Protector Spray, a coating spray for water and dirt\n\n- A formula from Japan\n- A nano-level surface-contact coating that helps keep liquids from soaking in\n- Preserves the surface of the shoe material. The coating does not change the material surface (for example, making it fuzzy or waxy)\n- Helps protect shoes from dulling caused by UV\n- Helps keep shoes from getting dirty from liquid dirt, and makes that dirt easier to clean\n- Suitable materials - genuine leather - synthetic leather - suede (especially recommended, because when it gets wet it marks and cannot be cleaned) – fabric\n- One coat lasts 1 month-1 year (depending on use and storage)\n- Volume 250 ml, enough for about 5-7 pairs of shoes',
           },
         ],
       },

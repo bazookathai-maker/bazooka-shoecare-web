@@ -162,6 +162,38 @@ function editorialFigure(media) {
   return `<figure><img src="${esc(media.src)}" alt="${esc(media.alt || '')}" width="1024" height="768" loading="lazy" decoding="async">${caption}</figure>`;
 }
 
+function renderProductHighlight(highlight, locale) {
+  const items = (highlight.items || []).filter((item) => item?.href && item?.name).map((item) => {
+    const image = item.image
+      ? `<div class="article-product-highlight__media"><img src="${esc(item.image)}" alt="${esc(item.alt || '')}" width="1024" height="1024"></div>`
+      : '';
+    if (item.body) {
+      const body = esc(item.body).replace(/\n/g, '<br>');
+      return `<li class="article-product-highlight__item">${image}<div><h3>${esc(item.name)}</h3><p class="article-product-highlight__body">${body}</p><a href="${esc(localizePath(item.href, locale))}">${esc(highlight.cta || '')}</a></div></li>`;
+    }
+    const points = (item.points || []).map((point) => `<li>${esc(point)}</li>`).join('');
+    const roleText = Array.isArray(item.role) ? item.role : (item.role ? [item.role] : []);
+    const role = roleText.length
+      ? `<h4>${esc(highlight.functionLabel || '')}</h4>${roleText.map((paragraph) => `<p>${esc(paragraph)}</p>`).join('')}`
+      : '';
+    const list = points
+      ? `<h4>${esc(highlight.pointsLabel || '')}</h4><ul>${points}</ul>`
+      : '';
+    const materials = (item.materials || []).map((material) => `<li>${esc(material)}</li>`).join('');
+    const materialsHtml = materials
+      ? `<h4>${esc(highlight.materialsLabel || '')}</h4><ul>${materials}</ul>`
+      : '';
+    const volume = item.volume
+      ? `<h4>${esc(highlight.volumeLabel || '')}</h4><p>${esc(item.volume)}</p>`
+      : '';
+    const benefit = item.benefit
+      ? `<h4>${esc(highlight.benefitLabel || '')}</h4><p>${esc(item.benefit)}</p>`
+      : '';
+    return `<li class="article-product-highlight__item">${image}<div><h3>${esc(item.name)}</h3>${role}${list}${materialsHtml}${volume}${benefit}<a href="${esc(localizePath(item.href, locale))}">${esc(highlight.cta || '')}</a></div></li>`;
+  }).join('');
+  return `<section class="article-product-highlight" id="${esc(highlight.id || 'products')}" data-component="ArticleProductHighlight"><h2>${esc(highlight.title || '')}</h2>${highlight.intro ? `<p>${esc(highlight.intro)}</p>` : ''}<ol>${items}</ol></section>`;
+}
+
 function editorialSplit(copy, media, align, layout) {
   const figure = editorialFigure(media);
   if (!figure) return copy;
@@ -214,6 +246,14 @@ export function renderEditorialHtml({
       const note = section.note ? `<p>${esc(section.note)}</p>` : '';
       const steps = section.steps.map((step) => {
         const body = `<h3>${esc(step.title)}</h3>${paragraphHtml(step.paragraphs, locale)}`;
+        if (step.layout === 'before-after') {
+          const frames = (step.pair || []).map((item) => {
+            const figure = editorialFigure(item);
+            const label = item.label ? `<p class="editorial-article__compare-label">${esc(item.label)}</p>` : '';
+            return `<div>${figure}${label}</div>`;
+          }).join('');
+          return `<div class="editorial-article__substep">${body}<div class="editorial-article__compare">${frames}</div></div>`;
+        }
         if (step.pair) {
           const figures = step.pair.map((item) => editorialFigure(item)).filter(Boolean);
           const pair = figures.length > 1 ? `<div>${figures.join('')}</div>` : figures.join('');
@@ -257,15 +297,18 @@ export function renderEditorialHtml({
     ? `<section id="${esc(editorial.tips.id)}"><h2>${esc(editorial.tips.title)}</h2>${(editorial.tips.items || []).map((item) => `<h3>${esc(item.title)}</h3>${paragraphHtml(item.paragraphs, locale)}`).join('')}</section>`
     : '';
   const products = (productLinks || []).filter((item) => item?.href && item?.label);
-  const productHtml = products.length
+  const highlight = editorial.productHighlight;
+  const productHtml = highlight?.items?.length
+    ? renderProductHighlight(highlight, locale)
+    : products.length
     ? `<section aria-labelledby="editorial-products"><h2 id="editorial-products">${esc(productsTitle)}</h2>${productNote ? `<p>${esc(productNote)}</p>` : ''}<ul>${products.map((item) => `<li><a href="${esc(item.href)}">${item.image ? `<img src="${esc(item.image)}" alt="${esc(item.label)}" width="72" height="72">` : ''}<h3>${esc(item.label)}</h3>${item.note ? `<p>${esc(item.note)}</p>` : ''}</a></li>`).join('')}</ul></section>`
     : '';
   const related = (relatedLinks || []).filter((item) => item?.href && item?.label);
   const relatedHtml = related.length
     ? `<section aria-labelledby="editorial-related"><h2 id="editorial-related">${esc(relatedTitle)}</h2><ul>${related.map((item) => `<li><a href="${esc(item.href)}">${item.image ? `<img src="${esc(item.image)}" alt="" width="72" height="72">` : ''}${item.category ? `<p>${esc(item.category)}</p>` : ''}<h3>${esc(item.label)}</h3>${item.readMore ? `<p>${esc(item.readMore)}</p>` : ''}</a></li>`).join('')}</ul></section>`
     : '';
-  const hero = editorial.hero?.src ? editorial.hero : null;
-  const heroSrc = hero?.src || cover;
+  const hero = editorial.hero?.hidden ? null : (editorial.hero?.src ? editorial.hero : null);
+  const heroSrc = hero?.src || (editorial.hero ? '' : cover);
   const heroAlt = hero?.alt || coverAlt || '';
   const coverHtml = heroSrc
     ? `<figure><img src="${esc(heroSrc)}" alt="${esc(heroAlt)}" width="${Number(hero?.width) || 1600}" height="${Number(hero?.height) || 900}"></figure>`

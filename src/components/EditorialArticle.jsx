@@ -1,4 +1,5 @@
 import { Fragment, useEffect, useRef, useState } from 'react';
+import ArticleProductHighlight from './ArticleProductHighlight';
 import LocaleLink from './LocaleLink';
 import { getIntentRelatedArticles, getArticleStoreProducts } from '../data/knowledgeHub';
 import { getCareGuideBySlug } from '../data/careGuides';
@@ -263,20 +264,23 @@ export default function EditorialArticle({ article }) {
       <h1>{article.title}</h1>
       {editorial.dek ? <p className="editorial-article__dek">{editorial.dek}</p> : null}
       {(() => {
-        const hero = editorial.hero?.src
-          ? editorial.hero
-          : article.cover
-            ? { src: article.cover, alt: article.coverAlt || '', fit: 'cover' }
-            : null;
+        const hero = editorial.hero?.hidden
+          ? null
+          : editorial.hero?.src
+            ? editorial.hero
+            : article.cover
+              ? { src: article.cover, alt: article.coverAlt || '', fit: 'cover' }
+              : null;
         if (!hero) return null;
+        const natural = hero.fit === 'natural';
         return (
-          <figure className="editorial-article__cover">
+          <figure className={`editorial-article__cover${natural ? ' editorial-article__cover--natural' : ''}`}>
             <img
               src={hero.src}
               alt={hero.alt || ''}
               width={hero.width || 1600}
               height={hero.height || 900}
-              style={hero.position ? { objectPosition: hero.position } : undefined}
+              style={!natural && hero.position ? { objectPosition: hero.position } : undefined}
             />
           </figure>
         );
@@ -310,7 +314,20 @@ export default function EditorialArticle({ article }) {
                 {section.note ? <p>{section.note}</p> : null}
                 {section.steps.map((step) => (
                   <div key={step.title} className="editorial-article__substep">
-                    {step.pair ? (
+                    {step.layout === 'before-after' ? (
+                      <>
+                        <h3>{step.title}</h3>
+                        <Paragraphs items={step.paragraphs} />
+                        <div className="editorial-article__compare">
+                          {(step.pair || []).map((item) => (
+                            <div key={item.label || item.alt}>
+                              <Media media={item} {...mediaProps} />
+                              {item.label ? <p className="editorial-article__compare-label">{item.label}</p> : null}
+                            </div>
+                          ))}
+                        </div>
+                      </>
+                    ) : step.pair ? (
                       <>
                         <h3>{step.title}</h3>
                         <Paragraphs items={step.paragraphs} />
@@ -378,7 +395,9 @@ export default function EditorialArticle({ article }) {
         </section>
       </div>
 
-      {products.length ? (
+      {editorial.productHighlight ? (
+        <ArticleProductHighlight highlight={editorial.productHighlight} />
+      ) : products.length ? (
         <section className="editorial-article__related" aria-labelledby="editorial-products">
           <h2 id="editorial-products">{t.journal.relatedProducts}</h2>
           {editorial.productNote ? <p className="editorial-article__note">{editorial.productNote}</p> : null}

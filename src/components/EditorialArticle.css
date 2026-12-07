@@ -72,6 +72,17 @@
   object-position: center 46%;
 }
 
+.editorial-article__cover--natural {
+  height: auto;
+}
+
+.editorial-article__cover--natural img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  object-position: center;
+}
+
 .editorial-article__lede,
 .editorial-article__step p,
 .editorial-article__tips p {
@@ -518,6 +529,10 @@
 
   .editorial-article__cover {
     height: 220px;
+  }
+
+  .editorial-article__cover.editorial-article__cover--natural {
+    height: auto;
   }
 
   .editorial-article__split,
