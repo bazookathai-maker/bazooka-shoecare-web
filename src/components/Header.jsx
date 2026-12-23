@@ -225,7 +225,7 @@ export default function Header() {
           .join(' ')}
       >
         <div className="container header__inner">
-          <LocaleLink to="/" className="header__logo" onClick={closeMenu}>
+          <LocaleLink to="/" className="header__logo" aria-label="BAZOOKA" onClick={closeMenu}>
             <img
               className="header__logo-img header__logo-img--dark"
               src={logoBlackUrl}
@@ -242,6 +242,11 @@ export default function Header() {
               height="200"
               decoding="async"
             />
+            {isHome ? (
+              <span className="header__since" aria-hidden="true">
+                SINCE 2016
+              </span>
+            ) : null}
             </LocaleLink>
 
           <div className="header__end">
