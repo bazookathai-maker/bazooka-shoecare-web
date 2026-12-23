@@ -239,6 +239,10 @@
   margin-top: 0;
 }
 
+.editorial-article__substep > .editorial-article__figure {
+  margin-top: 28px;
+}
+
 .editorial-article__pair,
 .editorial-article__compare {
   display: grid;

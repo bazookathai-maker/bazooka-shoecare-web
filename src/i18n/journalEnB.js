@@ -289,18 +289,11 @@ export const journalEnB = {
               },
             },
             {
-              title: 'Before and after cleaning',
-              layout: 'before-after',
+              title: 'After Cleaning',
               pair: [
                 {
-                  label: 'Before',
-                  src: '/images/articles/on-cloud-before.webp',
-                  alt: 'Cream ON CLOUD shoes before cleaning, with mustard laces, on a gray surface.',
-                },
-                {
-                  label: 'After',
-                  src: '/images/articles/on-cloud-after.webp',
-                  alt: 'Cream ON CLOUD shoes after cleaning, with mustard laces, on a gray surface.',
+                  src: '/images/articles/on-cloud-after-cleaning.webp',
+                  alt: 'Close-up of cream ON CLOUD shoes with mustard laces after cleaning.',
                 },
               ],
             },

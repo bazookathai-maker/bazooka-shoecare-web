@@ -134,18 +134,11 @@ export const onCloudEditorial = {
           },
         },
         {
-          title: 'ก่อนและหลังทำความสะอาด',
-          layout: 'before-after',
+          title: 'หลังทำความสะอาด',
           pair: [
             {
-              label: 'Before',
-              src: '/images/articles/on-cloud-before.webp',
-              alt: 'รองเท้า ON CLOUD สีขาวครีมก่อนทำความสะอาด เชือกสีมัสตาร์ด วางบนพื้นสีเทา',
-            },
-            {
-              label: 'After',
-              src: '/images/articles/on-cloud-after.webp',
-              alt: 'รองเท้า ON CLOUD สีขาวครีมหลังทำความสะอาด เชือกสีมัสตาร์ด วางบนพื้นสีเทา',
+              src: '/images/articles/on-cloud-after-cleaning.webp',
+              alt: 'ภาพระยะใกล้รองเท้า ON CLOUD สีขาวครีม เชือกสีมัสตาร์ด หลังทำความสะอาด',
             },
           ],
         },
