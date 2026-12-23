@@ -61,6 +61,8 @@ export default function Hero() {
           </div>
         </div>
       </div>
+
+      <p className="hero__since">SINCE 2016</p>
     </section>
   );
 }
